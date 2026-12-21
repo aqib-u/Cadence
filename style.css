@@ -437,3 +437,94 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .muted { margin: 0; font-size: 0.77rem; color: var(--muted); }
 .guide-copy ol { margin: 0; padding-left: 18px; font-size: 0.83rem; display: flex; flex-direction: column; gap: 8px; }
 .hidden { display: none !important; }
+
+.cal-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.cal-day:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cal-day.selected {
+  outline: 1.5px solid var(--accent, #6ea8fe);
+  background: rgba(110, 168, 254, 0.12);
+}
+
+/* Single dot underneath the date by default */
+.cal-dot-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 2px;
+  background: var(--accent, #6ea8fe);
+}
+
+/* Row of icons hidden until hovering the day */
+.cal-day-icons {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  display: flex;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #1c1f26;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.cal-day:hover .cal-day-icons {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* Individual icon + detail tooltip on hover */
+.cal-icon-wrap {
+  position: relative;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.cal-icon-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 140px;
+  max-width: 220px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #111318;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f3f5;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.cal-icon-wrap:hover .cal-icon-tooltip {
+  opacity: 1;
+}
